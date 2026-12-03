@@ -3,3 +3,22 @@
 /* Rail film fallback stays visible until a frame is ready. */
 .rail-poster{position:absolute;inset:0;z-index:-3;background:#172544 url("railway-poster.jpg") center/cover no-repeat;background-image:url("railway-poster.jpg"),url("https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Freight_Train_passing_by_at_Natchez%2C_Louisiana.webm/960px-Freight_Train_passing_by_at_Natchez%2C_Louisiana.webm.jpg");background-position:center;background-size:cover;background-repeat:no-repeat}
 .rail-hero video{opacity:0;transition:opacity .45s ease}.rail-hero video.is-playing{opacity:1}@media(prefers-reduced-motion:reduce){.rail-hero video{transition:none}}
+
+/* Stacked product cards: keep the image row independent of text length. */
+@media (max-width:1000px){
+  .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catalog-item{grid-template-columns:minmax(0,1fr);grid-template-rows:200px minmax(0,1fr);min-width:0;min-height:0}
+  .catalog-img{min-width:0;min-height:0;padding:16px;overflow:hidden}
+  .catalog-img img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center}
+  .catalog-text{min-width:0;align-self:stretch;overflow-wrap:anywhere}
+}
+@media (max-width:720px){
+  .catalog-item{grid-template-rows:clamp(112px,36vw,220px) minmax(0,1fr)}
+  .catalog-img{padding:10px}
+  .catalog-text h3{font-size:clamp(17px,4.8vw,21px);line-height:1.15}
+  .catalog-text .index{display:block;font-size:10px;line-height:1.5}
+  .catalog-text p{margin-bottom:0}
+}
+@media (hover:none){
+  .catalog-item:hover img{transform:none}
+}
