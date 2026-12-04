@@ -7,7 +7,7 @@
     <meta name="description" content="Prepare battery and valve details for a technical compatibility review.">
     <meta name="theme-color" content="#172a55">
     <title>Valve Finder | Globexx</title>
-    <link rel="stylesheet" href="../assets/style.css?v=closure-2">
+    <link rel="stylesheet" href="../assets/style.css?v=closure-3">
     <script defer src="../assets/app.js"></script>
   </head>
   <body>
@@ -63,38 +63,68 @@
           </div>
           <fieldset class="valve-options">
             <legend>Choose the closure system</legend>
-            <div class="closure-choice-grid">
-              <label class="closure-choice">
-                <input type="radio" name="closure" value="Bayonet" required>
-                <span class="closure-choice-icon" aria-hidden="true">
-                  <svg viewBox="0 0 120 75" aria-hidden="true"><rect x="42" y="23" width="36" height="41" rx="5"/><rect x="30" y="19" width="60" height="13" rx="4"/><path d="M24 13 Q60 -5 96 13 M85 5 L96 13 L86 20"/></svg>
-                </span>
-                <span class="closure-choice-copy">
-                  <strong>Bayonet</strong>
-                  <small>Turn to lock</small>
-                </span>
-              </label>
-              <label class="closure-choice">
-                <input type="radio" name="closure" value="Push-in">
-                <span class="closure-choice-icon" aria-hidden="true">
-                  <svg viewBox="0 0 120 75" aria-hidden="true"><rect x="42" y="32" width="36" height="32" rx="5"/><rect x="30" y="28" width="60" height="13" rx="4"/><path d="M60 2 V22 M49 12 L60 23 L71 12"/></svg>
-                </span>
-                <span class="closure-choice-copy">
-                  <strong>Push-in</strong>
-                  <small>Press to lock</small>
-                </span>
-              </label>
-              <label class="closure-choice">
-                <input type="radio" name="closure" value="Unknown">
-                <span class="closure-choice-icon" aria-hidden="true">
-                  <svg viewBox="0 0 120 75" aria-hidden="true"><text x="60" y="52" text-anchor="middle" font-size="48">?</text></svg>
-                </span>
-                <span class="closure-choice-copy">
-                  <strong>Not sure</strong>
-                  <small>Ask our team</small>
-                </span>
-              </label>
-            </div>
+            <label>
+              <input type="radio" name="closure" value="Bayonet" required>
+              <!-- Lucide: rotate-cw; see assets/LUCIDE-LICENSE.txt -->
+              <svg aria-hidden="true" focusable="false"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg>
+              <strong>Bayonet</strong>
+              <small>Turn to lock</small>
+            </label>
+            <label>
+              <input type="radio" name="closure" value="Push-in">
+              <!-- Lucide: arrow-down-to-line; see assets/LUCIDE-LICENSE.txt -->
+              <svg aria-hidden="true" focusable="false"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 17V3" />
+                  <path d="m6 11 6 6 6-6" />
+                  <path d="M19 21H5" />
+                </svg>
+              <strong>Push-in</strong>
+              <small>Press to lock</small>
+            </label>
+            <label>
+              <input type="radio" name="closure" value="Unknown">
+              <!-- Lucide: circle-question-mark; see assets/LUCIDE-LICENSE.txt -->
+              <svg aria-hidden="true" focusable="false"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+                  <path d="M12 17h.01" />
+                </svg>
+              <strong>Not sure</strong>
+              <small>Ask our team</small>
+            </label>
           </fieldset>
           <label>Additional details<textarea name="notes" rows="3" maxlength="1000" placeholder="Existing kit, dimensions, coupler reference…"></textarea></label>
           <div class="finder-submit">
