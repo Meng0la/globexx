@@ -147,9 +147,25 @@ nav details a {
 nav details a:hover {
   background:var(--paper)
 }
-.nav-contact {
-  border-bottom:2px solid var(--red);
-  padding:8px 0
+/* Primary navigation: reserve the underline on every item to avoid layout shifts. */
+#nav > a,
+#nav > details > summary {
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+}
+#nav > a[aria-current],
+#nav > details:has(a[aria-current]) > summary {
+  border-bottom-color: var(--red);
+}
+#nav details a[aria-current] {
+  box-shadow: inset 2px 0 var(--red);
+  background: var(--paper);
+}
+@media (max-width: 720px) {
+  #nav > a,
+  #nav > details > summary {
+    padding: 12px 0;
+  }
 }
 .nav-toggle {
   display:none

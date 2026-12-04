@@ -14,6 +14,28 @@ for(const im of $$('img[data-remote]')) {
   if(im.complete&&!im.naturalWidth)fallback();
 }
 const nav=$('#nav'),  toggle=$('.nav-toggle');
+
+// Match the current page and prefer an exact submenu anchor when present.
+function syncCurrentNavigation() {
+  if (!nav) return;
+  const links = [...nav.querySelectorAll('a[href]')];
+  const current = window.location;
+  const normalizePath = path => path.replace(/\/index\.html$/, '/').replace(/\/$/, '');
+  const matches = links.filter(link => link.origin === current.origin &&
+    normalizePath(link.pathname) === normalizePath(current.pathname));
+  const section = current.hash
+    ? matches.find(link => link.hash === current.hash)
+    : undefined;
+  const page = matches.find(link => !link.hash);
+  const active = section || page;
+  if (!active) return;
+  for (const link of links) link.removeAttribute('aria-current');
+  active.setAttribute('aria-current', section ? 'location' : 'page');
+}
+syncCurrentNavigation();
+window.addEventListener('hashchange', syncCurrentNavigation);
+window.addEventListener('pageshow', syncCurrentNavigation);
+
 toggle?.addEventListener('click', () => {
   const open=nav.classList.toggle('open');
   toggle.setAttribute('aria-expanded', String(open));
