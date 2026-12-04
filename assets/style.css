@@ -1208,3 +1208,212 @@ dialog p {
     transform:none
   }
 }
+
+/* Valve Finder — scoped layout and responsive technical request panel. */
+.finder-layout {
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+  gap: clamp(24px, 3.5vw, 52px);
+  align-items: start;
+}
+.finder-layout > * {
+  min-width: 0;
+}
+.finder-layout .finder-form {
+  padding-top: 20px;
+  gap: 20px;
+}
+.finder-layout .two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.finder-layout .step-heading {
+  margin-top: 18px;
+}
+.finder-layout .step-heading:first-child {
+  margin-top: 0;
+}
+.finder-layout .step-heading h2 {
+  font-size: clamp(23px, 2.2vw, 30px);
+}
+.finder-layout .valve-options {
+  margin: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.finder-layout .valve-options label {
+  min-width: 0;
+  min-height: 156px;
+  border: 2px solid var(--line);
+  padding: 18px 10px 14px;
+  grid-template-rows: 70px auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  transition: border-color .18s, background-color .18s;
+}
+.finder-layout .valve-options label:has(input:checked) {
+  border-color: var(--blue);
+  background: #eef0fa;
+  padding: 18px 10px 14px;
+}
+.finder-layout .valve-options label:has(input:focus-visible) {
+  outline: 3px solid #c44b2b;
+  outline-offset: 2px;
+}
+.finder-layout .valve-options input {
+  top: 9px;
+  left: 9px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.finder-layout .valve-options svg {
+  display: block;
+  height: 70px;
+  width: min(100%, 112px);
+}
+.finder-layout .valve-options strong {
+  font-size: 15px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.finder-layout .valve-options small {
+  line-height: 1.4;
+}
+.finder-layout .finder-submit {
+  display: grid;
+  gap: 8px;
+}
+.finder-layout .finder-submit .cta {
+  width: 100%;
+  min-height: 48px;
+}
+.finder-layout .finder-submit p {
+  margin: 0;
+}
+.finder-layout .finder-aside {
+  padding: 0;
+  top: 24px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.finder-summary-header {
+  background: var(--ink);
+  color: white;
+  padding: clamp(22px, 2.7vw, 32px);
+}
+.finder-layout .finder-summary-header h2 {
+  font-size: clamp(28px, 2.7vw, 40px);
+  margin: 12px 0 14px;
+}
+.finder-layout .finder-summary-header p {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0;
+  color: #e0e4ef;
+}
+.finder-summary-body {
+  padding: 24px;
+}
+.finder-summary-label {
+  display: block;
+  font: 12px/1.5 monospace;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+.finder-layout #finder-result {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  min-height: 84px;
+  margin: 10px 0 14px;
+  padding: 14px;
+}
+.finder-layout .finder-aside .actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.finder-layout .finder-aside .actions .cta {
+  justify-content: center;
+  text-align: center;
+  background: var(--blue);
+  border: 1px solid var(--blue);
+  color: white;
+  min-height: 44px;
+}
+.finder-layout .finder-aside .actions .cta + .cta {
+  background: white;
+  color: var(--ink);
+}
+.finder-layout .finder-aside .actions .cta:disabled {
+  opacity: 1;
+  background: #eceef1;
+  border-color: #c9cbd1;
+  color: #5d6370;
+}
+.finder-layout .finder-review-note {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.finder-layout #finder-status {
+  color: var(--ink);
+  margin: 12px 0 0;
+}
+.finder-layout #finder-status:empty {
+  display: none;
+}
+.finder-summary-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+}
+.finder-summary-footer a {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--blue);
+}
+@media (max-width: 900px) {
+  .finder-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .finder-layout .finder-aside {
+    position: static;
+  }
+}
+@media (max-width: 520px) {
+  .finder-layout .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .finder-layout .valve-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .finder-layout .valve-options label,
+  .finder-layout .valve-options label:has(input:checked) {
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    justify-items: start;
+    align-items: center;
+    text-align: left;
+    min-height: 86px;
+    padding: 12px 12px 12px 32px;
+    column-gap: 12px;
+    row-gap: 2px;
+  }
+  .finder-layout .valve-options svg {
+    grid-row: 1 / 3;
+    height: 54px;
+  }
+  .finder-layout .valve-options input {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .finder-summary-body,
+  .finder-summary-footer {
+    padding: 16px;
+  }
+}

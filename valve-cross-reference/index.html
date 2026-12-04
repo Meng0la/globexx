@@ -40,9 +40,9 @@
       <section class="wrap intro">
         <div class="kicker">Kit models / Technical selection</div>
         <h1>Find the right valve.</h1>
-        <p class="lead">Identify the battery and connection type. Prepare a technical request for Globexx — no unverified part numbers.</p>
+        <p class="lead">Identify the battery and connection type. Prepare a technical request for Globexx to review.</p>
       </section>
-      <section class="wrap finder">
+      <section class="wrap finder finder-layout">
         <form id="finder" class="finder-form">
           <div class="step-heading">
             <span>01</span>
@@ -68,19 +68,30 @@
             <label><input type="radio" name="closure" value="Unknown"><svg viewBox="0 0 120 75" aria-hidden="true"><text x="60" y="52" text-anchor="middle" font-size="48">?</text></svg><strong>Not sure</strong><small>Ask our team</small></label>
           </fieldset>
           <label>Additional details<textarea name="notes" rows="3" maxlength="1000" placeholder="Existing kit, dimensions, coupler reference…"></textarea></label>
-          <button class="cta" type="submit">Prepare technical request ↗</button>
-        </form>
-        <aside class="finder-aside">
-          <span class="index">SELECTION SUMMARY</span>
-          <h2>Technical verification required.</h2>
-          <p>The original compatibility chart is unavailable due to a WordPress error. This tool collects the details needed for a human review, not a compatibility determination.</p>
-          <pre id="finder-result" aria-live="polite">Complete the form to generate a request.</pre>
-          <div class="actions">
-            <button class="cta light" type="button" id="copy-finder" disabled>Copy request</button>
-            <button class="cta light" type="button" id="download-finder" disabled>Download .txt</button>
+          <div class="finder-submit">
+            <button class="cta" type="submit">Prepare technical request <span aria-hidden="true">↗</span></button>
+            <p class="small">Your request will appear in the selection summary.</p>
           </div>
-          <a href="https://www.linkedin.com/company/globexxusa/" target="_blank" rel="noopener noreferrer">Contact on LinkedIn ↗</a>
-          <p class="small" id="finder-status" role="status"></p>
+        </form>
+        <aside class="finder-aside" aria-labelledby="finder-summary-title">
+          <div class="finder-summary-header">
+            <span class="index">SELECTION SUMMARY</span>
+            <h2 id="finder-summary-title">Technical review.</h2>
+            <p>Our team can review your battery details and confirm the appropriate valve and kit.</p>
+          </div>
+          <div class="finder-summary-body">
+            <span class="finder-summary-label">Your technical request</span>
+            <pre id="finder-result" aria-live="polite">Complete the form to generate a request.</pre>
+            <div class="actions">
+              <button class="cta light" type="button" id="copy-finder" disabled>Copy request</button>
+              <button class="cta light" type="button" id="download-finder" disabled>Download .txt</button>
+            </div>
+            <p class="small finder-review-note">Compatibility requires confirmation by Globexx. Preparing a request does not send it automatically.</p>
+            <p class="small" id="finder-status" role="status"></p>
+          </div>
+          <div class="finder-summary-footer">
+            <a href="https://www.linkedin.com/company/globexxusa/" target="_blank" rel="noopener noreferrer">Contact on LinkedIn ↗</a>
+          </div>
         </aside>
       </section>
       <section class="section wrap">
