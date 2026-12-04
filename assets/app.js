@@ -91,7 +91,7 @@ if(calc) {
     const d=new FormData(calc), n=k => Number(d.get(k));
     const h=n('count')*n('cycles')*(n('manual')-n('system'))/60;
     $('#hours').textContent=h.toLocaleString('en-US', {
-      maximumFractionDigits:1
+      maximumFractionDigits:2
     })+' h';
     $('#money').textContent=(h*n('rate')).toLocaleString('en-US', {
       style:'currency', currency:'USD'
