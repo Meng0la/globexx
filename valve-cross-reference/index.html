@@ -7,7 +7,7 @@
     <meta name="description" content="Prepare battery and valve details for a technical compatibility review.">
     <meta name="theme-color" content="#172a55">
     <title>Valve Finder | Globexx</title>
-    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="../assets/style.css?v=closure-2">
     <script defer src="../assets/app.js"></script>
   </head>
   <body>
@@ -63,9 +63,38 @@
           </div>
           <fieldset class="valve-options">
             <legend>Choose the closure system</legend>
-            <label><input type="radio" name="closure" value="Bayonet" required><svg viewBox="0 0 120 75" aria-hidden="true"><rect x="42" y="23" width="36" height="41" rx="5"/><rect x="30" y="19" width="60" height="13" rx="4"/><path d="M24 13 Q60 -5 96 13 M85 5 L96 13 L86 20"/></svg><strong>Bayonet</strong><small>Turn to lock</small></label>
-            <label><input type="radio" name="closure" value="Push-in"><svg viewBox="0 0 120 75" aria-hidden="true"><rect x="42" y="32" width="36" height="32" rx="5"/><rect x="30" y="28" width="60" height="13" rx="4"/><path d="M60 2 V22 M49 12 L60 23 L71 12"/></svg><strong>Push-in</strong><small>Press to lock</small></label>
-            <label><input type="radio" name="closure" value="Unknown"><svg viewBox="0 0 120 75" aria-hidden="true"><text x="60" y="52" text-anchor="middle" font-size="48">?</text></svg><strong>Not sure</strong><small>Ask our team</small></label>
+            <div class="closure-choice-grid">
+              <label class="closure-choice">
+                <input type="radio" name="closure" value="Bayonet" required>
+                <span class="closure-choice-icon" aria-hidden="true">
+                  <svg viewBox="0 0 120 75" aria-hidden="true"><rect x="42" y="23" width="36" height="41" rx="5"/><rect x="30" y="19" width="60" height="13" rx="4"/><path d="M24 13 Q60 -5 96 13 M85 5 L96 13 L86 20"/></svg>
+                </span>
+                <span class="closure-choice-copy">
+                  <strong>Bayonet</strong>
+                  <small>Turn to lock</small>
+                </span>
+              </label>
+              <label class="closure-choice">
+                <input type="radio" name="closure" value="Push-in">
+                <span class="closure-choice-icon" aria-hidden="true">
+                  <svg viewBox="0 0 120 75" aria-hidden="true"><rect x="42" y="32" width="36" height="32" rx="5"/><rect x="30" y="28" width="60" height="13" rx="4"/><path d="M60 2 V22 M49 12 L60 23 L71 12"/></svg>
+                </span>
+                <span class="closure-choice-copy">
+                  <strong>Push-in</strong>
+                  <small>Press to lock</small>
+                </span>
+              </label>
+              <label class="closure-choice">
+                <input type="radio" name="closure" value="Unknown">
+                <span class="closure-choice-icon" aria-hidden="true">
+                  <svg viewBox="0 0 120 75" aria-hidden="true"><text x="60" y="52" text-anchor="middle" font-size="48">?</text></svg>
+                </span>
+                <span class="closure-choice-copy">
+                  <strong>Not sure</strong>
+                  <small>Ask our team</small>
+                </span>
+              </label>
+            </div>
           </fieldset>
           <label>Additional details<textarea name="notes" rows="3" maxlength="1000" placeholder="Existing kit, dimensions, coupler reference…"></textarea></label>
           <div class="finder-submit">
